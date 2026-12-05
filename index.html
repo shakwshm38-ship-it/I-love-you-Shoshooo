@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوالفنا 🌷</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff9fb;
+            --card-bg: #ffffff;
+            --soft-pink: #ff85b3;
+            --deep-pink: #e64980;
+            --blush-bg: #fff0f5;
+            --text-main: #2d1e2f;
+            --text-muted: #7a637d;
+            --border-soft: #ffd6e5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(255, 133, 179, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(255, 182, 209, 0.22) 0%, transparent 45%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 26px;
+            padding: 30px 25px;
+            box-shadow: 0 12px 35px rgba(230, 73, 128, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--blush-bg);
+            color: var(--deep-pink);
+            border: 1px solid var(--border-soft);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        h1, h2 {
+            font-weight: 900;
+            margin-bottom: 12px;
+            line-height: 1.45;
+            color: var(--text-main);
+        }
+
+        h1 { font-size: 1.65rem; }
+        h2 { font-size: 1.3rem; }
+
+        p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            line-height: 1.65;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            background: #fffdfd;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 15px;
+            padding: 14px 16px;
+            color: var(--text-main);
+            font-size: 1rem;
+            margin-bottom: 16px;
+            outline: none;
+            transition: 0.25s ease;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--soft-pink);
+            box-shadow: 0 0 0 4px rgba(255, 133, 179, 0.15);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff7eb3, #ff4d8d);
+            color: #ffffff;
+            border: none;
+            border-radius: 15px;
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s ease;
+            box-shadow: 0 6px 18px rgba(255, 77, 141, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(255, 77, 141, 0.35);
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .choice-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .choice-btn {
+            flex: 1;
+            background: var(--blush-bg);
+            color: var(--text-main);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 13px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .choice-btn:hover {
+            border-color: var(--soft-pink);
+        }
+
+        .choice-btn.active-choice {
+            background: linear-gradient(135deg, #ff7eb3, #ff4d8d);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(255, 77, 141, 0.25);
+        }
+
+        #q6ExtraBox {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-7px); }
+            75% { transform: translateX(7px); }
+        }
+
+        .shake {
+            animation: shake 0.3s ease;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 7px;
+            background: var(--blush-bg);
+            border-radius: 99px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff9ec4, #ff4d8d);
+            transition: width 0.35s ease;
+        }
+
+        .float-heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 3.8s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0.9; }
+            100% { transform: translateY(-105vh) scale(1.4); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainCard">
+    <div class="progress-bar" id="progressBar" style="display: none;">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- شاشة البداية: الاسم -->
+    <div class="step active" id="step0">
+        <span class="badge">🌷 هلا بك</span>
+        <h1>نورتي المكان يا قلبي 🌸</h1>
+        <p>اكتبي اسمك عشان نبدأ أسئلة خفيفة وصريحة بيننا:</p>
+        <input type="text" id="userName" placeholder="اكتبي اسمك هنا..." autocomplete="off">
+        <button class="btn" onclick="enterSite()">ابدأ ✨</button>
+    </div>
+
+    <!-- سؤال 1 -->
+    <div class="step" id="step1">
+        <span class="badge">سؤال 1 من 7</span>
+        <h2>وش نفسك في؟</h2>
+        <textarea id="q1" placeholder="اكتبي اللي في نفسك..."></textarea>
+        <button class="btn" onclick="goNext(1, 2)">التالي ⬅️</button>
+    </div>
+
+    <!-- سؤال 2 -->
+    <div class="step" id="step2">
+        <span class="badge">سؤال 2 من 7</span>
+        <h2>بكل صراحه هل في شي مضايقك ولا مزعلك و لا مو عاجبك</h2>
+        <textarea id="q2" placeholder="قولي بكل صراحة..."></textarea>
+        <button class="btn" onclick="goNext(2, 3)">التالي ⬅️</button>
+    </div>
+
+    <!-- سؤال 3 -->
+    <div class="step" id="step3">
+        <span class="badge">سؤال 3 من 7</span>
+        <h2>هل صارلك شي اليوم ولا امس زعلك ياروحي ؟</h2>
+        <textarea id="q3" placeholder="اكتبي هنا..."></textarea>
+        <button class="btn" onclick="goNext(3, 4)">التالي ⬅️</button>
+    </div>
+
+    <!-- سؤال 4 -->
+    <div class="step" id="step4">
+        <span class="badge">سؤال 4 من 7</span>
+        <h2>هل تعرفي اني مستحيل انغير عليك مهما صار</h2>
+        <textarea id="q4" placeholder="اكتبي ردك هنا..."></textarea>
+        <button class="btn" onclick="goNext(4, 5)">التالي ⬅️</button>
+    </div>
+
+    <!-- سؤال 5 -->
+    <div class="step" id="step5">
+        <span class="badge">سؤال 5 من 7</span>
+        <h2>هل تعرفي اني احبك</h2>
+        <textarea id="q5" placeholder="اكتبي هنا..."></textarea>
+        <button class="btn" onclick="goNext(5, 6)">التالي ⬅️</button>
+    </div>
+
+    <!-- سؤال 6 -->
+    <div class="step" id="step6">
+        <span class="badge">سؤال 6 من 7</span>
+        <h2>في شي بخاطرك</h2>
+        <div class="choice-group">
+            <button type="button" class="choice-btn" id="btnYes" onclick="chooseQ6('إي')">إي</button>
+            <button type="button" class="choice-btn" id="btnNo" onclick="chooseQ6('لا')">لا</button>
+        </div>
+
+        <div id="q6ExtraBox">
+            <textarea id="q6Details" placeholder="اكتبي اللي بخاطرك هنا..."></textarea>
+        </div>
+
+        <button class="btn" onclick="goNext(6, 7)">التالي ⬅️</button>
+    </div>
+
+    <!-- سؤال 7 -->
+    <div class="step" id="step7">
+        <span class="badge">سؤال 7 من 7</span>
+        <h2>هل في شي ودك نسويه جديد و ماقدرتي تقوليه ؟ بكل صراحه</h2>
+        <textarea id="q7" placeholder="اكتبي بكل صراحة..."></textarea>
+        <button class="btn" id="submitBtn" onclick="sendAnswers()">إرسال كل الإجابات 🌷</button>
+    </div>
+
+    <!-- شاشة النهاية -->
+    <div class="step" id="step8">
+        <span class="badge">تم الإرسال 🌸</span>
+        <h1>وصلتني كل إجاباتك يا روحي 🤍</h1>
+        <p>شكراً على صراحتك ووقتك الحلو، شفت كل شي كتبتيه.</p>
+        <button class="btn" onclick="spawnHearts(20)">قلوب وردية 🌷</button>
+    </div>
+</div>
+
+<script>
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1575938495174942846/fqKYZLc7Gh8L4zULl7KZ1zRXdnMiWfjlhpPqLATy2tKuomqRLBR7qNNQLGV-Ll4t15zC";
+
+    const answers = {
+        name: "",
+        q1: "",
+        q2: "",
+        q3: "",
+        q4: "",
+        q5: "",
+        q6Choice: "",
+        q6Text: "",
+        q7: ""
+    };
+
+    function shakeCard() {
+        const card = document.getElementById("mainCard");
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+    }
+
+    function updateProgress(stepNum) {
+        const bar = document.getElementById("progressBar");
+        const fill = document.getElementById("progressFill");
+        if (stepNum >= 1 && stepNum <= 7) {
+            bar.style.display = "block";
+            fill.style.width = ((stepNum / 7) * 100) + "%";
+        } else {
+            bar.style.display = "none";
+        }
+    }
+
+    function showStep(stepNum) {
+        document.querySelectorAll(".step").forEach(el => el.classList.remove("active"));
+        document.getElementById("step" + stepNum).classList.add("active");
+        updateProgress(stepNum);
+    }
+
+    async function enterSite() {
+        const nameVal = document.getElementById("userName").value.trim();
+        if (!nameVal) {
+            shakeCard();
+            return;
+        }
+
+        answers.name = nameVal;
+        spawnHearts(10);
+        showStep(1);
+
+        try {
+            await fetch(WEBHOOK_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    embeds: [{
+                        title: "🌸 تم دخول الشخص للموقع",
+                        description: `**الاسم:** ${answers.name}\nدخل الموقع الآن.`,
+                        color: 16748723,
+                        timestamp: new Date().toISOString()
+                    }]
+                })
+            });
+        } catch (err) {
+            console.error("Entry webhook error:", err);
+        }
+    }
+
+    function chooseQ6(choice) {
+        answers.q6Choice = choice;
+        document.getElementById("btnYes").classList.toggle("active-choice", choice === "إي");
+        document.getElementById("btnNo").classList.toggle("active-choice", choice === "لا");
+
+        const extraBox = document.getElementById("q6ExtraBox");
+        if (choice === "إي") {
+            extraBox.style.display = "block";
+        } else {
+            extraBox.style.display = "none";
+            document.getElementById("q6Details").value = "";
+            answers.q6Text = "";
+        }
+    }
+
+    function goNext(current, next) {
+        if (current === 1) {
+            const val = document.getElementById("q1").value.trim();
+            if (!val) return shakeCard();
+            answers.q1 = val;
+        } else if (current === 2) {
+            const val = document.getElementById("q2").value.trim();
+            if (!val) return shakeCard();
+            answers.q2 = val;
+        } else if (current === 3) {
+            const val = document.getElementById("q3").value.trim();
+            if (!val) return shakeCard();
+            answers.q3 = val;
+        } else if (current === 4) {
+            const val = document.getElementById("q4").value.trim();
+            if (!val) return shakeCard();
+            answers.q4 = val;
+        } else if (current === 5) {
+            const val = document.getElementById("q5").value.trim();
+            if (!val) return shakeCard();
+            answers.q5 = val;
+        } else if (current === 6) {
+            if (!answers.q6Choice) return shakeCard();
+            if (answers.q6Choice === "إي") {
+                const extraVal = document.getElementById("q6Details").value.trim();
+                if (!extraVal) return shakeCard();
+                answers.q6Text = extraVal;
+            }
+        }
+
+        showStep(next);
+    }
+
+    async function sendAnswers() {
+        const val7 = document.getElementById("q7").value.trim();
+        if (!val7) return shakeCard();
+        answers.q7 = val7;
+
+        const btn = document.getElementById("submitBtn");
+        btn.disabled = true;
+        btn.innerText = "جاري الإرسال...";
+
+        const q6Summary = answers.q6Choice === "إي"
+            ? `إي — ${answers.q6Text}`
+            : "لا";
+
+        try {
+            await fetch(WEBHOOK_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    embeds: [{
+                        title: `🌷 إجابات: ${answers.name}`,
+                        color: 15158912,
+                        fields: [
+                            { name: "سؤال 1: وش نفسك في", value: answers.q1 },
+                            { name: "سؤال 2: بكل صراحه هل في شي مضايقك ولا مزعلك و لا مو عاجبك", value: answers.q2 },
+                            { name: "سؤال 3: هل صارلك شي اليوم ولا امس زعلك ياروحي ؟", value: answers.q3 },
+                            { name: "سؤال 4: هل تعرفي اني مستحيل انغير عليك مهما صار", value: answers.q4 },
+                            { name: "سؤال 5: هل تعرفي اني احبك", value: answers.q5 },
+                            { name: "سؤال 6: في شي بخاطرك", value: q6Summary },
+                            { name: "سؤال 7: هل في شي ودك نسويه جديد و ماقدرتي تقوليه ؟ بكل صراحه", value: answers.q7 }
+                        ],
+                        timestamp: new Date().toISOString()
+                    }]
+                })
+            });
+
+            spawnHearts(25);
+            showStep(8);
+        } catch (err) {
+            alert("صار خطأ في الإرسال، جربي مرة ثانية.");
+            btn.disabled = false;
+            btn.innerText = "إرسال كل الإجابات 🌷";
+        }
+    }
+
+    function spawnHearts(count) {
+        const icons = ["🌷", "🌸", "🤍", "💗"];
+        for (let i = 0; i < count; i++) {
+            setTimeout(() => {
+                const heart = document.createElement("div");
+                heart.className = "float-heart";
+                heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+                heart.style.left = (Math.random() * 100) + "vw";
+                heart.style.animationDuration = (Math.random() * 1.8 + 2.8) + "s";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4500);
+            }, i * 90);
+        }
+    }
+</script>
+
+</body>
+</html>
